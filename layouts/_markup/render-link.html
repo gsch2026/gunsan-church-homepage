@@ -1,0 +1,5 @@
+{{- /* 글 안의 링크: 「/visit/」처럼 사이트 안 주소는 사이트 주소 앞부분을 붙인다(임시 주소 ○○.github.io/저장소/ 에서도 깨지지 않게) */ -}}
+{{- $u := .Destination -}}
+{{- if and (hasPrefix $u "/") (not (hasPrefix $u "//")) }}{{ $u = strings.TrimPrefix "/" $u | relURL }}{{ end -}}
+<a href="{{ $u }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

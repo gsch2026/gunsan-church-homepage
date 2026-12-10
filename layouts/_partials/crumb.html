@@ -1,0 +1,10 @@
+{{- /* 현재 위치: 홈 / (상위 칸) / 이 화면 */ -}}
+<nav class="crumb" aria-label="현재 위치">
+<a class="tap t-secondary" href="{{ site.Home.RelPermalink }}">홈</a>
+{{- if and .IsPage .Parent (not .Parent.IsHome) }}
+<span class="t-secondary" aria-hidden="true">/</span><a class="tap t-secondary" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+{{- end }}
+{{- if or .IsSection (not (and .IsPage .Parent (not .Parent.IsHome))) }}
+<span class="t-secondary" aria-hidden="true">/</span><span class="t-secondary">{{ .Title }}</span>
+{{- end }}
+</nav>

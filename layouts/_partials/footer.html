@@ -1,0 +1,19 @@
+{{- $c := hugo.Data.church -}}
+<footer class="site-footer on-dark">
+<div class="wrap">
+<div class="stack">
+<p class="t-heading">{{ $c.name }}</p>
+<p class="t-secondary num">{{ $c.addressLine }}<br>사무실 {{ $c.phone }} · 팩스 {{ $c.fax }}</p>
+</div>
+<nav aria-label="아래 메뉴">
+<a class="tap t-secondary" href="{{ "faith/" | relURL }}">우리의 신조</a>
+<a class="tap t-secondary" href="{{ $c.oldSite }}">총회 홈페이지의 군산교회</a>
+<a class="tap t-secondary" href="{{ $c.missionUrl }}">생명의말씀선교회</a>
+</nav>
+<div class="stack">
+<p class="t-caption">인용 안내</p>
+<p class="t-secondary">이 홈페이지의 글은 출처(군산교회, 글 제목, 글 주소)를 밝히시면 인용하실 수 있습니다.</p>
+</div>
+</div>
+<div class="wrap copy"><p class="t-caption">© {{ now.Year }} {{ $c.name }}</p></div>
+</footer>

@@ -1,0 +1,49 @@
+{{- /* 검색·AI가 읽는 구조 표시 (schema.org JSON-LD) */ -}}
+{{- $c := hugo.Data.church -}}
+{{- $church := dict
+  "@type" "Church"
+  "@id" (printf "%s#church" ("/" | absURL))
+  "name" $c.name
+  "alternateName" $c.shortName
+  "url" ("/" | absURL)
+  "logo" ("images/symbol.png" | absURL)
+  "telephone" $c.phoneIntl
+  "faxNumber" $c.fax
+  "address" (dict "@type" "PostalAddress" "postalCode" $c.postalCode "addressRegion" $c.region "addressLocality" $c.city "streetAddress" $c.street "addressCountry" "KR")
+  "parentOrganization" (dict "@type" "Organization" "name" $c.mission "url" $c.missionUrl)
+  "sameAs" (slice $c.oldSite)
+-}}
+{{- $graph := slice $church -}}
+{{- if .IsHome -}}
+  {{- with .Params.faq -}}
+    {{- $qs := slice -}}
+    {{- range . -}}
+      {{- $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | plainify))) -}}
+    {{- end -}}
+    {{- $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $qs) -}}
+  {{- end -}}
+{{- end -}}
+{{- if and .IsPage (eq .Section "sermons") -}}
+  {{- $s := dict
+    "@type" "CreativeWork"
+    "name" .Title
+    "url" .Permalink
+    "datePublished" (.Date.Format "2006-01-02")
+    "inLanguage" "ko"
+    "author" (dict "@type" "Person" "name" .Params.speaker)
+    "publisher" (dict "@id" (printf "%s#church" ("/" | absURL)))
+  -}}
+  {{- with .Params.scripture }}{{ $s = merge $s (dict "about" .) }}{{ end -}}
+  {{- with .Params.video -}}
+    {{- $s = merge $s (dict "video" (dict
+      "@type" "VideoObject"
+      "name" $.Title
+      "description" (printf "%s · %s · %s" $.Title ($.Date.Format "2006. 1. 2") $.Params.speaker)
+      "uploadDate" ($.Date.Format "2006-01-02")
+      "thumbnailUrl" (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" .)
+      "embedUrl" (printf "https://www.youtube-nocookie.com/embed/%s" .)
+      "contentUrl" (printf "https://www.youtube.com/watch?v=%s" .))) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $s -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

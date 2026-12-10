@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="wrap section" aria-label="묵상 목록">
+{{- with .Pages }}
+<ul class="list strong-top">
+{{- range . }}
+<li><a class="row row-link" href="{{ .RelPermalink }}">
+<span class="row-date t-secondary num">{{ .Date.Format "2006. 1. 2" }}</span>
+<span class="row-main"><span class="t-heading">{{ .Title }}</span><span class="t-secondary">{{ .Params.scripture }}</span>{{ with .Summary }}<span class="t-body">{{ . | plainify }}</span>{{ end }}</span>
+</a></li>
+{{- end }}
+</ul>
+{{- else }}
+<p class="t-body" style="padding-top: 16px; border-top: 1px solid var(--border-strong)">묵상 글을 준비하고 있습니다.</p>
+{{- end }}
+</section>
+{{ end }}

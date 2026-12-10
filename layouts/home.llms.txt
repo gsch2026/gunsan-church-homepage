@@ -1,0 +1,34 @@
+{{- $c := hugo.Data.church -}}
+# {{ $c.name }}
+
+> {{ site.Params.description }}
+
+- 주소: {{ $c.addressLine }}
+- 전화: {{ $c.phone }}
+- 소속: {{ $c.mission }} ({{ $c.missionUrl }})
+- 인용: 이 사이트의 글은 출처(군산교회, 글 제목, 글 주소)를 밝히면 인용할 수 있습니다.
+
+## 정기 모임
+{{ range hugo.Data.meetings.items }}
+- {{ .day }} {{ .time }} {{ .name }} ({{ .place }})
+{{- end }}
+
+## 교회 안내
+{{ range slice "/about" "/visit" "/faith" "/seminar" }}{{ with site.GetPage . }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}{{ end }}
+
+## 주일 말씀
+{{ range where site.RegularPages "Section" "sermons" }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Date.Format "2006-01-02" }} · {{ .Params.speaker }}{{ with .Params.scripture }} · {{ . }}{{ end }}
+{{- end }}
+
+## 묵상
+{{ range where site.RegularPages "Section" "meditation" }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Date.Format "2006-01-02" }} · {{ .Params.scripture }}
+{{- end }}
+
+## 교회 소식
+{{ range where site.RegularPages "Section" "news" }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.when | default (.Date.Format "2006-01-02") }}
+{{- end }}

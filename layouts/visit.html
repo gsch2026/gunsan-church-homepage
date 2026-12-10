@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $c := hugo.Data.church -}}
+{{ partial "page-head.html" . }}
+<div class="on-tint mt-32">
+<section class="wrap section split" aria-labelledby="h-meet">
+<div class="narrow stack">
+<h2 id="h-meet" class="t-heading">정기 모임</h2>
+<p class="t-body">처음 오시는 분은 주일 오전 9시 새신자모임으로 오시면 됩니다.</p>
+<p class="t-secondary">은빛장년회 · 봉사회 · 어머니회 · 구역모임처럼 달마다 있는 모임은 교회 소식지에서 안내합니다.</p>
+</div>
+<div class="wide table-scroll">
+<table class="table">
+<thead><tr><th scope="col" class="t-caption">요일</th><th scope="col" class="t-caption">시간</th><th scope="col" class="t-caption">모임</th><th scope="col" class="t-caption">장소</th></tr></thead>
+<tbody>
+{{- range hugo.Data.meetings.items }}
+<tr{{ if .main }} class="main"{{ end }}><td class="t-body">{{ .day }}</td><td class="t-body num">{{ .time }}</td><td class="t-body{{ if .main }} strong{{ end }}">{{ .name }}</td><td class="t-body">{{ .place }}</td></tr>
+{{- end }}
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<section class="wrap section" aria-labelledby="h-visit">
+<h2 id="h-visit" class="t-heading">오시는 길</h2>
+<div class="stack-24 mt-16" style="max-width: 720px">
+<dl class="facts" style="width: 100%; border-top: 1px solid var(--border-strong)">
+<div><dt class="t-secondary">주소</dt><dd class="t-body num">{{ $c.addressLine }}</dd></div>
+<div><dt class="t-secondary">전화</dt><dd class="t-body num"><a href="tel:{{ $c.phoneIntl }}">사무실 {{ $c.phone }}</a></dd></div>
+<div><dt class="t-secondary">팩스</dt><dd class="t-body num">{{ $c.fax }}</dd></div>
+</dl>
+<div class="links">
+<a class="btn-primary" href="{{ $c.mapNaver }}">네이버 지도에서 길 찾기</a>
+<a class="tap t-body" href="{{ $c.mapKakao }}">카카오맵으로 보기</a>
+</div>
+</div>
+</section>
+{{ end }}

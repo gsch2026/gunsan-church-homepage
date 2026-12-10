@@ -1,0 +1,10 @@
+{{- $p := . -}}
+{{- if gt $p.TotalPages 1 }}
+<nav class="pager" aria-label="쪽 이동">
+{{- with $p.Prev }}<a href="{{ .URL }}">이전 쪽</a>{{ end }}
+{{- range $p.Pagers }}
+{{- if eq . $p }}<span class="current num" aria-current="page">{{ .PageNumber }}</span>{{ else }}<a class="num" href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+{{- end }}
+{{- with $p.Next }}<a href="{{ .URL }}">다음 쪽</a>{{ end }}
+</nav>
+{{- end }}

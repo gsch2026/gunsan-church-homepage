@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{- $c := hugo.Data.church -}}
+<section class="wrap section" aria-labelledby="h-about">
+{{ partial "crumb.html" . }}
+<div class="split mt-16" style="align-items: center">
+<div class="wide stack-16">
+<h1 id="h-about" class="t-title">{{ .Params.headline | default .Title }}</h1>
+<p class="t-hero">{{ .Params.lead }}</p>
+<p class="t-body">{{ .Params.intro }}</p>
+</div>
+<div class="narrow" style="display: flex; justify-content: center"><img src="{{ "images/symbol.png" | relURL }}" alt="생명의말씀선교회 심볼 — 지구 위로 내려오는 비둘기" width="240" height="230"></div>
+</div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-mission">
+<div class="head-row"><h2 id="h-mission" class="t-heading">{{ $c.mission }}는 성경 그대로의 복음을 전합니다</h2><a class="tap t-body" href="https://www.jbch.org/ko/intro/index.php?cId=484">선교회 소개</a></div>
+<div class="list grid mt-8">
+{{- range .Params.mission }}<div class="stack" style="padding: 16px 0; border-bottom: 1px solid var(--border-hairline)"><h3 class="t-heading">{{ .title }}</h3><p class="t-body">{{ .text }}</p></div>{{ end }}
+</div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-believe">
+<div class="head-row"><h2 id="h-believe" class="t-heading">우리가 믿는 것</h2><a class="tap t-body" href="{{ "faith/" | relURL }}">우리의 신조 전체 보기</a></div>
+<dl class="list grid mt-8" style="margin-bottom: 0">
+{{- range .Params.believe }}<div class="stack" style="gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--border-hairline)"><dt class="t-heading">{{ .title }}</dt><dd class="t-body" style="margin: 0">{{ .text }}</dd><dd class="t-secondary" style="margin: 0">{{ .ref }}</dd></div>{{ end }}
+</dl>
+</section>
+
+<section class="wrap section" aria-labelledby="h-staff">
+<div class="stack" style="max-width: 720px">
+<h2 id="h-staff" class="t-heading">섬기는 사람들</h2>
+{{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+<dl class="facts" style="width: 100%; border-top: 1px solid var(--border-hairline)">
+{{- range .Params.staff }}<div><dt class="t-secondary">{{ .role }}</dt><dd class="t-body">{{ .name }}</dd></div>{{ end }}
+</dl>
+</div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-history">
+<div class="stack" style="max-width: 720px">
+<h2 id="h-history" class="t-heading">교회 연혁</h2>
+<p class="t-body">{{ .Params.historyLead }}</p>
+<details style="width: 100%; border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline)">
+<summary class="t-body">연혁 전체 보기{{ partial "chev.html" . }}</summary>
+<dl class="facts details-body">
+{{- range .Params.history }}<div style="border-bottom: 0; padding: 8px 0"><dt class="t-secondary num">{{ .when }}</dt><dd class="t-body">{{ .what }}</dd></div>{{ end }}
+</dl>
+</details>
+</div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-groups">
+<h2 id="h-groups" class="t-heading">함께하는 모임</h2>
+<dl class="list grid mt-8" style="margin-bottom: 0">
+{{- range .Params.groups }}<div class="stack" style="gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--border-hairline)"><dt class="t-heading">{{ .title }}</dt><dd class="t-body" style="margin: 0">{{ .text }}</dd><dd class="t-secondary" style="margin: 0">{{ .members }}</dd></div>{{ end }}
+</dl>
+<p class="mt-16"><a class="tap t-body" href="{{ "visit/" | relURL }}">모임 시간과 오시는 길</a></p>
+</section>
+{{ end }}

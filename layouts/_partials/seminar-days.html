@@ -1,0 +1,21 @@
+{{- /* 강연회 한 번의 1~7일차 줄. 받는 것: s(강연회), topics(날마다의 주제), current(지금 위 영상인 줄 번호, 없으면 -1)
+       영상이 있는 줄은 누르면 화면 위 영상이 바뀐다(js/seminar.js). 자바스크립트가 없으면 유튜브로 간다. */ -}}
+{{- $s := .s -}}{{- $topics := .topics -}}{{- $current := .current -}}
+{{- range $i, $d := $s.days }}
+{{- $title := printf "%d일차 · %s" (add $i 1) (index $topics $i) -}}
+<li>
+{{- if $d.video }}
+<a class="row row-link" style="align-items: baseline" href="https://www.youtube.com/watch?v={{ $d.video }}" data-video="{{ $d.video }}" data-title="{{ $title }}" data-meta="{{ $s.title }} · {{ $d.date }} · {{ $s.speaker }}"{{ if eq $i $current }} aria-current="true"{{ end }}>
+<span class="t-caption num" style="flex: 0 0 48px">{{ add $i 1 }}일차</span>
+<span class="row-main" style="flex: 1 1 200px"><span class="t-heading">{{ index $topics $i }}</span><span class="t-secondary num">{{ $d.date }} · {{ $s.speaker }}</span></span>
+<span class="row-end t-secondary" style="color: var(--accent-primary)">{{ if eq $i $current }}지금 영상{{ else }}영상 보기{{ end }}</span>
+</a>
+{{- else }}
+<div class="row" style="align-items: baseline">
+<span class="t-caption num" style="flex: 0 0 48px">{{ add $i 1 }}일차</span>
+<span class="row-main" style="flex: 1 1 200px"><span class="t-heading">{{ index $topics $i }}</span><span class="t-secondary num">{{ $d.date }} · {{ $s.speaker }}</span></span>
+<span class="row-end t-secondary">영상 없음</span>
+</div>
+{{- end }}
+</li>
+{{- end }}

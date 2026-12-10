@@ -1,0 +1,21 @@
+{{- $c := hugo.Data.church -}}
+{{- $page := . -}}
+<header class="site-header">
+<div class="wrap">
+<a class="tap brand" href="{{ site.Home.RelPermalink }}">
+<img src="{{ "images/symbol.png" | relURL }}" alt="" width="40" height="38">
+<span class="brand-name"><span class="t-heading">{{ $c.shortName }}</span><span class="t-caption">{{ $c.mission }}</span></span>
+</a>
+<nav class="site-nav" aria-label="주 메뉴">
+{{- range site.Menus.main }}
+{{- if $page.IsMenuCurrent "main" . }}
+<a class="tap" href="{{ .URL }}" aria-current="page">{{ .Name }}</a>
+{{- else if $page.HasMenuCurrent "main" . }}
+<a class="tap is-section" href="{{ .URL }}">{{ .Name }}</a>
+{{- else }}
+<a class="tap" href="{{ .URL }}">{{ .Name }}</a>
+{{- end }}
+{{- end }}
+</nav>
+</div>
+</header>

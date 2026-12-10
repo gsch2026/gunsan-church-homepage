@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="wrap section" aria-label="말씀 목록">
+{{- $pager := .Paginate .Pages }}
+<ul class="list strong-top">
+{{- range $pager.Pages }}{{ partial "sermon-row.html" . }}{{ end }}
+</ul>
+{{ partial "pager.html" $pager }}
+</section>
+{{ end }}

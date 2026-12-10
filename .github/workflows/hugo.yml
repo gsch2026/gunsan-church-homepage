@@ -1,0 +1,58 @@
+# 군산교회 홈페이지 — main에 올리면 GitHub가 Hugo로 사이트를 만들어 GitHub Pages에 게시한다.
+# GitHub 공식 예시(actions/starter-workflows pages/hugo.yml)에서 쓰지 않는 단계(Dart Sass, Node)를 뺀 것.
+name: 홈페이지 게시
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.172.0
+    steps:
+      - name: Hugo 설치
+        run: |
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
+          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+      - name: 원본 받기
+        uses: actions/checkout@v4
+      - name: Pages 준비
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: 사이트 만들기
+        env:
+          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+          HUGO_ENVIRONMENT: production
+        run: |
+          hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: 결과 올리기
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: GitHub Pages에 게시
+        id: deployment
+        uses: actions/deploy-pages@v5

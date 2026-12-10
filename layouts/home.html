@@ -1,0 +1,115 @@
+{{ define "main" }}
+{{- $c := hugo.Data.church -}}
+{{- $sermons := where site.RegularPages "Section" "sermons" -}}
+{{- $news := where site.RegularPages "Section" "news" -}}
+{{- $meds := where site.RegularPages "Section" "meditation" -}}
+{{- $seminar := site.GetPage "/seminar" -}}
+
+<div class="on-dark">
+<section class="wrap section" aria-labelledby="h-top">
+<div class="stack-24" style="max-width: 720px">
+<h1 id="h-top" class="t-title">{{ $c.yearVerse.title }}</h1>
+<blockquote class="quote">
+<p class="t-hero">{{ $c.yearVerse.text }}</p>
+<p class="t-secondary">{{ $c.yearVerse.ref }} · 군산교회 올해의 말씀</p>
+</blockquote>
+<p class="t-body">처음 오셨나요? 여기서 하나님의 말씀을 통해 새로운 생명을 만나시길 진심으로 축복합니다.</p>
+<div class="links">
+<a class="btn-secondary" href="{{ "visit/" | relURL }}">모임 시간과 오시는 길</a>
+<a class="tap t-body" href="#welcome">처음 오신 분 안내</a>
+</div>
+</div>
+</section>
+</div>
+
+<section aria-label="정기 모임" style="border-bottom: 1px solid var(--border-hairline)">
+<dl class="wrap grid grid-4" style="margin-top: 0; margin-bottom: 0">
+{{- range where hugo.Data.meetings.items "main" true }}
+<div class="stack" style="padding: 24px 0; gap: 4px"><dt class="t-secondary">{{ .name }}</dt><dd class="t-heading num" style="margin: 0">{{ .timeLong }}</dd><dd class="t-secondary" style="margin: 0">{{ .place }}</dd></div>
+{{- end }}
+<div class="stack" style="padding: 24px 0; gap: 4px"><dt class="t-secondary">교회학교</dt><dd class="t-heading num" style="margin: 0">주일 오전 9:00</dd><dd class="t-secondary" style="margin: 0">교육원 (유초등부 1층 · 중고등부 2층)</dd></div>
+<div class="stack" style="padding: 24px 0; gap: 4px"><dt class="t-secondary">오시는 길</dt><dd class="t-body" style="margin: 0">{{ $c.city }} {{ $c.street }}</dd><dd style="margin: 0"><a class="tap t-secondary" href="{{ "visit/" | relURL }}">지도 보기</a></dd></div>
+</dl>
+</section>
+
+{{- with $sermons }}
+<section class="wrap section" aria-labelledby="h-sermon">
+<div class="head-row"><h2 id="h-sermon" class="t-heading">주일 말씀</h2><a class="tap t-body" href="{{ "sermons/" | relURL }}">주일 말씀 전체 보기</a></div>
+{{- with index . 0 }}
+<div class="split mt-16">
+{{- with .Params.video }}
+<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/{{ . }}" title="설교 영상" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+{{- end }}
+<div class="stack-16">
+<p class="t-secondary num">최근 말씀 · {{ .Date.Format "2006. 1. 2" }} · {{ .Params.speaker }}</p>
+<h3 class="t-hero">{{ .Title }}</h3>
+{{- with .Params.abstract }}<p class="t-body">{{ . }}</p>{{ end }}
+<a class="btn-primary" href="{{ .RelPermalink }}">말씀 보기</a>
+</div>
+</div>
+{{- end }}
+<ul class="list mt-32 grid">
+{{- range after 1 (first 4 $sermons) }}
+<li style="border-bottom: 0"><a class="row-link stack" style="gap: 4px; padding: 16px 0" href="{{ .RelPermalink }}"><span class="t-heading">{{ .Title }}</span><span class="t-secondary num">{{ .Date.Format "2006. 1. 2" }} · {{ .Params.speaker }}</span></a></li>
+{{- end }}
+</ul>
+</section>
+{{- end }}
+
+<section class="wrap section split" aria-labelledby="h-med">
+<blockquote class="quote">
+<p class="t-hero">{{ $c.memoryVerse.text }}</p>
+<p class="t-secondary">이번 주 암송 · {{ $c.memoryVerse.ref }}</p>
+</blockquote>
+{{- with $meds }}
+<div>
+<div class="head-row"><h2 id="h-med" class="t-heading">묵상</h2><a class="tap t-body" href="{{ "meditation/" | relURL }}">묵상 전체 보기</a></div>
+<ul class="list mt-8">
+{{- range first 3 . }}
+<li><a class="row-link stack" style="gap: 4px; padding: 12px 0" href="{{ .RelPermalink }}"><span class="t-heading">{{ .Title }}</span><span class="t-secondary num">{{ .Date.Format "2006. 1. 2" }} · {{ .Params.scripture }}</span></a></li>
+{{- end }}
+</ul>
+</div>
+{{- end }}
+</section>
+
+{{- with $seminar }}
+<section class="wrap section" aria-labelledby="h-seminar">
+<div class="head-row"><h2 id="h-seminar" class="t-heading">성경강연회</h2><a class="tap t-body" href="{{ .RelPermalink }}">강연회 말씀 듣기</a></div>
+<p class="t-body mt-8" style="max-width: 720px">{{ .Params.lead }}</p>
+<details class="mt-8" style="max-width: 720px; border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline)">
+<summary class="t-body">일곱 가지 주제 보기{{ partial "chev.html" . }}</summary>
+<ol class="details-body stack" style="margin: 0; padding: 0 0 16px; list-style: none">
+{{- range $i, $t := .Params.topics }}
+<li class="links" style="gap: 16px; align-items: baseline"><span class="t-caption num" style="flex: 0 0 40px">{{ add $i 1 }}일차</span><span class="t-body">{{ $t }}</span></li>
+{{- end }}
+</ol>
+</details>
+</section>
+{{- end }}
+
+{{- with first 3 $news }}
+<section class="wrap section" aria-labelledby="h-news">
+<div class="head-row"><h2 id="h-news" class="t-heading">교회 소식</h2><a class="tap t-body" href="{{ "news/" | relURL }}">교회 소식 전체 보기</a></div>
+<ul class="list mt-16 grid">
+{{- range . }}
+<li style="border-bottom: 0"><a class="row-link stack" style="gap: 4px; padding: 16px 0" href="{{ .RelPermalink }}"><span class="t-secondary num">{{ .Params.when | default (.Date.Format "2006. 1. 2") }} · {{ .Params.category }}</span><span class="t-heading">{{ .Title }}</span></a></li>
+{{- end }}
+</ul>
+</section>
+{{- end }}
+
+<div class="on-tint">
+<section id="welcome" class="wrap section split" aria-labelledby="h-welcome">
+<div class="narrow stack">
+<h2 id="h-welcome" class="t-heading">처음 오셨나요?</h2>
+<p class="t-body">당신도 하나님의 자녀가 될 수 있습니다. 편한 마음으로 오셔서 함께 말씀을 들으실 수 있습니다. 주일 오전 9시에는 새신자실에서 새신자모임이 있습니다.</p>
+</div>
+<div class="wide" style="border-top: 1px solid var(--border-hairline)">
+{{- range .Params.faq }}
+<details style="border-bottom: 1px solid var(--border-hairline)"><summary class="t-body">{{ .q }}{{ partial "chev.html" . }}</summary><p class="t-body details-body">{{ .a | markdownify }}</p></details>
+{{- end }}
+</div>
+</section>
+</div>
+{{ end }}

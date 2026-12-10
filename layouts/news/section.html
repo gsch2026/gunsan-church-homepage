@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="wrap section" aria-label="소식 목록">
+{{- $pager := .Paginate .Pages }}
+<ul class="list strong-top">
+{{- range $pager.Pages }}
+<li><a class="row row-link" href="{{ .RelPermalink }}">
+<span class="row-date t-secondary num">{{ .Params.when | default (.Date.Format "2006. 1. 2") }}</span>
+<span class="row-main"><span class="t-heading">{{ .Title }}</span><span class="t-secondary">{{ .Params.category }}</span>{{ with .Summary }}<span class="t-body">{{ . | plainify }}</span>{{ end }}</span>
+</a></li>
+{{- end }}
+</ul>
+{{ partial "pager.html" $pager }}
+</section>
+{{ end }}

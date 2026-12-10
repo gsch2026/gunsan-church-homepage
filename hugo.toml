@@ -1,0 +1,55 @@
+# 군산교회 홈페이지 설정
+# 주소를 바꾸면 baseURL만 고친다. 글 주소(permalinks)는 한 번 정하면 바꾸지 않는다.
+baseURL = "https://gunsanjbch.org/"
+defaultContentLanguage = "ko"
+locale = "ko-KR"
+title = "대한예수교침례회 군산교회"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+  pagerSize = 10
+
+[permalinks]
+  [permalinks.page]
+    sermons = "/sermons/:slug/"
+    news = "/news/:slug/"
+    meditation = "/meditation/:slug/"
+
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "llms"]
+  section = ["html", "rss"]
+
+[params]
+  description = "생명의말씀선교회 대한예수교침례회 군산교회입니다. 주일말씀과 수요말씀, 성경강연회, 묵상과 교회 소식을 전합니다."
+
+[[menus.main]]
+  name = "교회 소개"
+  pageRef = "/about"
+  weight = 10
+[[menus.main]]
+  name = "모임과 오시는 길"
+  pageRef = "/visit"
+  weight = 20
+[[menus.main]]
+  name = "주일 말씀"
+  pageRef = "/sermons"
+  weight = 30
+[[menus.main]]
+  name = "성경강연회"
+  pageRef = "/seminar"
+  weight = 40
+[[menus.main]]
+  name = "묵상"
+  pageRef = "/meditation"
+  weight = 50
+[[menus.main]]
+  name = "교회 소식"
+  pageRef = "/news"
+  weight = 60

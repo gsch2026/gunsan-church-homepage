@@ -1,0 +1,39 @@
+{{ define "main" }}
+<article class="wrap-narrow section stack-24" style="align-items: stretch">
+{{ partial "crumb.html" . }}
+<header class="stack-16" style="align-items: stretch">
+<h1 class="t-title">{{ .Title }}</h1>
+<dl class="facts-inline">
+<div class="stack" style="gap: 4px"><dt class="t-caption">날짜</dt><dd class="t-body num"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 1. 2" }}</time></dd></div>
+{{- with .Params.scripture }}<div class="stack" style="gap: 4px"><dt class="t-caption">성경 본문</dt><dd class="t-body">{{ . }}</dd></div>{{ end }}
+<div class="stack" style="gap: 4px"><dt class="t-caption">설교자</dt><dd class="t-body">{{ .Params.speaker }}</dd></div>
+</dl>
+</header>
+
+{{- with .Params.abstract }}
+<section class="quote" aria-labelledby="h-sum">
+<h2 id="h-sum" class="t-secondary">이 말씀의 요약</h2>
+<p class="t-body">{{ . }}</p>
+</section>
+{{- end }}
+
+{{- with .Params.video }}
+<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/{{ . }}" title="{{ $.Title }} — 설교 영상" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p class="t-secondary"><a href="https://www.youtube.com/watch?v={{ . }}">유튜브에서 보기</a></p>
+{{- end }}
+
+{{- with .Content }}
+<div class="prose">{{ . }}</div>
+{{- end }}
+
+<section aria-labelledby="h-cite" class="stack" style="gap: 4px; padding-top: 16px; border-top: 1px solid var(--border-hairline)">
+<h2 id="h-cite" class="t-secondary">이 글을 인용하실 때</h2>
+<p class="t-body">군산교회, 「{{ .Title }}」, {{ .Date.Format "2006. 1. 2" }}, {{ .Permalink }}</p>
+</section>
+
+<nav aria-label="앞뒤 말씀" class="grid" style="gap: 16px; border-top: 1px solid var(--border-strong); padding-top: 16px">
+{{- with .PrevInSection }}<a class="row-link stack" style="gap: 4px; padding: 8px 0" href="{{ .RelPermalink }}"><span class="t-secondary">이전 말씀</span><span class="t-heading">{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+{{- with .NextInSection }}<a class="row-link stack" style="gap: 4px; padding: 8px 0; align-items: flex-end; text-align: right" href="{{ .RelPermalink }}"><span class="t-secondary">다음 말씀</span><span class="t-heading">{{ .Title }}</span></a>{{ end }}
+</nav>
+</article>
+{{ end }}

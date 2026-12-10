@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{- $topics := .Params.topics -}}
+{{- with index .Params.series 0 }}
+{{- $s := . -}}
+{{- $first := index (where $s.days "video" "!=" "") 0 -}}
+<section class="wrap section split" aria-label="강연회 영상">
+<div class="stack-16">
+{{- with $first }}
+<div class="media"><iframe id="seminar-player" src="https://www.youtube-nocookie.com/embed/{{ .video }}?rel=0" title="{{ $s.title }} 영상" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+{{- end }}
+<p id="player-meta" class="t-secondary num">{{ $s.title }} · {{ with $first }}{{ .date }}{{ end }} · {{ $s.speaker }}</p>
+<h2 id="player-title" class="t-hero">1일차 · {{ index $topics 0 }}</h2>
+{{- with $first }}
+<a class="btn-primary" href="https://www.youtube.com/watch?v={{ .video }}" data-video="{{ .video }}" data-title="1일차 · {{ index $topics 0 }}" data-meta="{{ $s.title }} · {{ .date }} · {{ $s.speaker }}">1일차부터 듣기</a>
+{{- end }}
+</div>
+<ol class="list strong-top">{{ partial "seminar-days.html" (dict "s" $s "topics" $topics "current" 0) }}</ol>
+</section>
+{{- end }}
+
+{{- with after 1 .Params.series }}
+<section class="wrap section" aria-labelledby="h-past">
+<h2 id="h-past" class="t-heading">다른 강연회</h2>
+{{- range . }}
+{{- $n := len (where .days "video" "!=" "") }}
+<details class="mt-8" style="border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline)">
+<summary class="t-body">{{ .title }} · {{ .speaker }} ({{ if $n }}영상 {{ $n }}편{{ else }}영상 없음{{ end }}){{ partial "chev.html" . }}</summary>
+<ol class="list details-body">{{ partial "seminar-days.html" (dict "s" . "topics" $topics "current" -1) }}</ol>
+</details>
+{{- end }}
+</section>
+{{- end }}
+
+<section class="wrap section" aria-labelledby="h-about-sem">
+<div class="stack" style="max-width: 720px">
+<h2 id="h-about-sem" class="t-heading">성경강연회란</h2>
+<div class="prose">{{ .Content }}</div>
+</div>
+</section>
+<script src="{{ "js/seminar.js" | relURL }}" defer></script>
+{{ end }}

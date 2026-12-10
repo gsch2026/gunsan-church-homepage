@@ -1,0 +1,5 @@
+{{- /* 주일 말씀 목록의 한 줄 */ -}}
+<li><a class="row row-link" href="{{ .RelPermalink }}">
+<span class="row-date t-secondary num">{{ .Date.Format "2006. 1. 2" }}</span>
+<span class="row-main"><span class="t-heading">{{ .Title }}</span><span class="t-secondary">{{ with .Params.scripture }}{{ . }} · {{ end }}{{ .Params.speaker }}</span>{{ with .Params.abstract }}<span class="t-body">{{ . }}</span>{{ end }}</span>
+</a></li>

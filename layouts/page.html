@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- /* 보통 글 한 편 (교회 소식 · 묵상 · 신조) */ -}}
+<article class="wrap-narrow section stack-24" style="align-items: stretch">
+{{ partial "crumb.html" . }}
+<header class="stack">
+<h1 class="t-title">{{ .Title }}</h1>
+{{- with .Params.lead }}<p class="t-body">{{ . }}</p>{{ end }}
+{{- if or (eq .Section "news") (eq .Section "meditation") }}
+<p class="t-secondary num">{{ .Params.when | default (.Date.Format "2006. 1. 2") }}{{ with .Params.category }} · {{ . }}{{ end }}{{ with .Params.scripture }} · {{ . }}{{ end }}</p>
+{{- end }}
+</header>
+<div class="prose">{{ .Content }}</div>
+{{- with .Params.source }}
+<section class="stack" style="gap: 4px; padding-top: 16px; border-top: 1px solid var(--border-hairline)">
+<h2 class="t-secondary">출처</h2>
+<p class="t-body">{{ . | markdownify }}</p>
+</section>
+{{- end }}
+</article>
+{{ end }}

@@ -1,0 +1,8 @@
+{{- /* 화면 머리: 현재 위치 + 제목 + 한두 줄 소개 */ -}}
+<div class="wrap section page-head">
+{{ partial "crumb.html" . }}
+<div class="stack mt-16" style="max-width: 720px">
+<h1 class="t-title">{{ .Title }}</h1>
+{{- with .Params.lead }}<p class="t-body">{{ . }}</p>{{ end }}
+</div>
+</div>
